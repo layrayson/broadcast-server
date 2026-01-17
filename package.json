@@ -1,0 +1,42 @@
+{
+  "name": "broadcast-server",
+  "version": "1.0.0",
+  "description": "A Socket.IO broadcast server with CLI",
+  "main": "dist/index.js",
+  "bin": {
+    "broadcast-server": "./dist/index.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc && npm run add-shebang",
+    "add-shebang": "node -e \"const fs=require('fs');const file='dist/index.js';const content=fs.readFileSync(file,'utf8');if(!content.startsWith('#!')){fs.writeFileSync(file,'#!/usr/bin/env node\\n'+content);fs.chmodSync(file,0o755);}\"",
+    "dev": "nodemon",
+    "dev:server": "ts-node src/index.ts start --port 8080",
+    "dev:client": "ts-node src/index.ts connect",
+    "start": "node dist/index.js start",
+    "prepare": "npm run build",
+    "link": "npm run build && npm link",
+    "unlink": "npm unlink -g broadcast-server"
+  },
+  "keywords": [
+    "socket.io",
+    "broadcast",
+    "cli",
+    "real-time",
+    "websocket",
+    "chat"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.7",
+    "@types/ws": "^8.5.10",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
